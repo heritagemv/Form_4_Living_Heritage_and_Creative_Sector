@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclone Kaani · Quick Damage Assessment — Form 4: Living Heritage and Creative Sector</title>
+<style>
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --text: #1d2129;
+  --muted: #5c6370;
+  --border: #d1d5db;
+  --primary: #0b63ce;
+  --primary-hover: #084ba0;
+  --danger: #c5221f;
+  --danger-hover: #9e1a17;
+  --success: #137333;
+  --focus: #2684ff;
+  --example-bg: #f8fafc;
+  --example-border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 24px 16px;
+}
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+}
+header {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.badge {
+  display: inline-block;
+  background: #e0edfd;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+p.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.notice {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #78350f;
+  border-radius: 0 4px 4px 0;
+}
+section.card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1e293b;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.full {
+  grid-column: 1 / -1;
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+.field label .hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 12px;
+}
+input[type="text"], input[type="tel"], input[type="datetime-local"], select, textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(38, 132, 255, 0.18);
+}
+textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+.example-box {
+  background: var(--example-bg);
+  border: 1px dashed var(--example-border);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+.example-box summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+.example-table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.example-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.example-table td:first-child {
+  font-weight: 600;
+  width: 40%;
+  color: #475569;
+}
+.entry-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e8f0;
+}
+.entry-header h3 {
+  font-size: 16px;
+  color: var(--primary);
+  font-weight: 700;
+}
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 10px 18px;
+  border: none;
+  transition: all 0.15s;
+}
+button.primary {
+  background: var(--primary);
+  color: #fff;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+button.secondary {
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+button.secondary:hover:not(:disabled) {
+  background: #f0f7ff;
+}
+button.danger {
+  background: #fff;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  padding: 6px 12px;
+  font-size: 13px;
+}
+button.danger:hover:not(:disabled) {
+  background: #fdf2f2;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin: 24px 0 16px;
+}
+.status {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 14px;
+  display: none;
+}
+.status.info {
+  display: block;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+}
+.status.success {
+  display: block;
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+.status.error {
+  display: block;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.photo-list {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  white-space: pre-wrap;
+  background: #f8fafc;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; align-items: stretch; }
+  button { width: 100%; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .actions, .example-box, #status, button, input[type="file"] { display: none !important; }
+  section.card, header, .entry-card { border: none; box-shadow: none; padding: 12px 0; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <span class="badge">Form 4</span>
+  <h1>Cyclone Kaani · Quick Damage Assessment</h1>
+  <p class="subtitle"><strong>Living heritage and creative sector:</strong> traditional craftsmanship, performing arts, studios, masters, and cultural enterprises.</p>
+  <div class="notice">
+    <strong>Privacy Notice:</strong> Record personal names and telephone numbers only with informed consent. Complete one card for each affected tradition, craft, group, or enterprise.
+  </div>
+</header>
+
+
+<section class="card">
+  <h2>List Details <span style="font-weight:400;font-size:13px;color:var(--muted);">(Complete once for each list, so it can be traced to its author)</span></h2>
+  <div class="grid">
+    <div class="field">
+      <label>Prepared by (name and position) *</label>
+      <input type="text" id="preparedBy" required placeholder="e.g. Aishath Nawa, Island Focal Point">
+    </div>
+    <div class="field">
+      <label>Telephone</label>
+      <input type="tel" id="telephone" placeholder="e.g. 7991234">
+    </div>
+    <div class="field">
+      <label>Date and time prepared</label>
+      <input type="datetime-local" id="preparedAt">
+    </div>
+    <div class="field">
+      <label>Checked by (name and position)</label>
+      <input type="text" id="checkedBy" placeholder="e.g. Ahmed Fayaz, Assessment Team Lead">
+    </div>
+  </div>
+</section>
+
+<div id="recordsContainer"></div>
+
+<div class="actions">
+  <button type="button" class="secondary" id="addRecordBtn">+ Add another record</button>
+  <button type="button" class="secondary" id="printBtn">🖨️ Print / Preview PDF</button>
+  <button type="button" class="primary" id="submitBtn">Submit</button>
+</div>
+
+<div id="status" class="status info" role="status">
+  Large images may exceed your flow's request or connector limits; resize photos before upload if necessary.
+</div>
+
+</div>
+
+<!-- Record Template -->
+<template id="recordTemplate">
+  <section class="entry-card record">
+    <div class="entry-header">
+      <h3>Entry Record #<span class="number"></span></h3>
+      <button type="button" class="danger remove-btn">Remove entry</button>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label>Practice, craft or enterprise, and domain *</label>
+        <input type="text" data-field="practiceCraftEnterprise" required placeholder="e.g. Thundu kunaa mat weaving, craftsmanship / Bodu beru">
+      </div>
+      <div class="field">
+        <label>Group, master or owner, and island *</label>
+        <input type="text" data-field="groupMasterOwnerIsland" required placeholder="e.g. Fatima Hassan, Gadhdhoo">
+      </div>
+      <div class="field">
+        <label>Telephone <span class="hint">(Only if consented)</span></label>
+        <input type="tel" data-field="telephone" placeholder="e.g. 7xxxxxx">
+      </div>
+      <div class="field">
+        <label>People affected <span class="hint">(women, men, young people, elders)</span></label>
+        <input type="text" data-field="peopleAffected" placeholder="e.g. 4 women weavers, 1 elder">
+      </div>
+      <div class="field">
+        <label>Workers by status <span class="hint">(owner, employee, freelance, informal)</span></label>
+        <input type="text" data-field="workersByStatus" placeholder="e.g. Self-employed informal, 2 apprentices">
+      </div>
+      <div class="field">
+        <label>Few or sole bearers affected? *</label>
+        <select data-field="fewOrSoleBearers" required>
+          <option value="">Select option</option>
+          <option value="No">No</option>
+          <option value="Yes - Few bearers remaining">Yes — Few bearers remaining</option>
+          <option value="Yes - Sole bearer in community">Yes — Sole bearer in community</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Tools, equipment, stock, materials or spaces damaged or lost</label>
+        <textarea data-field="toolsEquipmentDamaged" placeholder="e.g. 2 wooden looms broken by storm surge; dried hau grass stock soaked; workshop flooded."></textarea>
+      </div>
+      <div class="field full">
+        <label>Event, work or orders interrupted</label>
+        <textarea data-field="eventsOrdersInterrupted" placeholder="e.g. Eid celebration performance cancelled; resort commission orders halted for 3 months."></textarea>
+      </div>
+      <div class="field">
+        <label>Consent to record *</label>
+        <select data-field="consentToRecord" required>
+          <option value="">Select</option>
+          <option value="Yes">Yes (Consent given)</option>
+          <option value="No">No</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Supporting Photographs <span class="hint">(Optional)</span></label>
+        <input type="file" data-field="photos" accept="image/*" multiple>
+        <div class="photo-list" data-photo-list>No photos selected.</div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script>
+/**
+ * POWER AUTOMATE CONFIGURATION
+ * Replace the placeholder below with your Power Automate HTTP POST URL.
+ */
+const POWER_AUTOMATE_URL = "https://default273c8bd49ad24ff6a8e423b0723952.ee.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/002151d0d16b44c5ab155f603c515425/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9pHiVedZbFcq3AjkFdP7226GY1pgUII3EJuvwRcL2-s";
+
+const container = document.getElementById('recordsContainer');
+const statusBox = document.getElementById('status');
+const template = document.getElementById('recordTemplate');
+
+// Auto set default date and time
+const now = new Date();
+const localIso = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+document.getElementById('preparedAt').value = localIso;
+
+function addRecord() {
+  const node = template.content.firstElementChild.cloneNode(true);
+  node.querySelector('.remove-btn').addEventListener('click', () => {
+    node.remove();
+    renumber();
+  });
+  node.querySelector('[data-field="photos"]').addEventListener('change', e => {
+    const files = [...e.target.files];
+    node.querySelector('[data-photo-list]').textContent = files.length
+      ? files.map((f, i) => `${i + 1}. ${f.name} (${(f.size/1024).toFixed(1)} KB)`).join('\n')
+      : 'No photos selected.';
+  });
+  container.appendChild(node);
+  renumber();
+}
+
+function renumber() {
+  [...container.querySelectorAll('.record')].forEach((card, idx) => {
+    card.querySelector('.number').textContent = idx + 1;
+  });
+}
+
+function sanitize(str) {
+  return (str || 'Record').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 50) || 'Record';
+}
+
+function readFileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Builds a clean, professional HTML document ready for Power Automate's
+ * OneDrive "Convert File (to PDF)" action.
+ */
+function generateHtmlReport(payload) {
+  const rows = payload.records.map(r => `
+    <div style="border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 20px; page-break-inside: avoid; background: #ffffff;">
+      <div style="background: #f1f5f9; padding: 10px 14px; font-weight: bold; border-bottom: 1px solid #cbd5e1; color: #0f172a;">
+        Entry Record #${r.entryNumber}: ${escapeHtml(r.practiceCraftEnterprise)} (${escapeHtml(r.groupMasterOwnerIsland)})
+      </div>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+        <tr>
+          <td style="padding: 8px 12px; font-weight: 600; width: 35%; border-bottom: 1px solid #f1f5f9; background: #fcfcfd;">Telephone</td>
+          <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(r.telephone || '—')}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 12px; font-weight: 600; border-bottom: 1px solid #f1f5f9; background: #fcfcfd;">People affected</td>
+          <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(r.peopleAffected || '—')}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 12px; font-weight: 600; border-bottom: 1px solid #f1f5f9; background: #fcfcfd;">Workers by status</td>
+          <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(r.workersByStatus || '—')}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 12px; font-weight: 600; border-bottom: 1px solid #f1f5f9; background: #fcfcfd;">Few or sole bearers affected?</td>
+          <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(r.fewOrSoleBearers || '—')}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 12px; font-weight: 600; border-bottom: 1px solid #f1f5f9; background: #fcfcfd;">Tools, equipment, stock damaged or lost</td>
+          <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(r.toolsEquipmentDamaged || '—')}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 12px; font-weight: 600; border-bottom: 1px solid #f1f5f9; background: #fcfcfd;">Event, work or orders interrupted</td>
+          <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(r.eventsOrdersInterrupted || '—')}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 12px; font-weight: 600; border-bottom: 1px solid #f1f5f9; background: #fcfcfd;">Consent to record</td>
+          <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">${escapeHtml(r.consentToRecord || '—')}</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 12px; font-weight: 600; background: #fcfcfd;">Attached Photos</td>
+          <td style="padding: 8px 12px;">${r.photographsCount > 0 ? escapeHtml(r.photoFileNames) : 'None'}</td>
+        </tr>
+      </table>
+    </div>
+  `).join('');
+
+  return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>${escapeHtml(payload.formName)} - ${escapeHtml(payload.submissionId)}</title>
+<style>
+  @page { size: A4; margin: 15mm; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #1e293b; line-height: 1.4; padding: 10px; }
+  .header { border-bottom: 2px solid #0b63ce; padding-bottom: 10px; margin-bottom: 16px; }
+  .title { font-size: 18px; font-weight: bold; color: #0b63ce; margin: 0 0 4px; }
+  .subtitle { font-size: 12px; color: #64748b; margin: 0; }
+  .meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; margin-bottom: 20px; font-size: 12px; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">${escapeHtml(payload.formName)}</div>
+    <div class="subtitle">Quick Damage Assessment · Living Heritage and Creative Sector Record</div>
+  </div>
+  <div class="meta-box">
+    <div class="meta-grid">
+      <div><strong>Prepared by:</strong> ${escapeHtml(payload.listDetails.preparedBy || '—')}</div>
+      <div><strong>Telephone:</strong> ${escapeHtml(payload.listDetails.telephone || '—')}</div>
+      <div><strong>Date/Time:</strong> ${escapeHtml(payload.listDetails.preparedAt || '—')}</div>
+      <div><strong>Checked by:</strong> ${escapeHtml(payload.listDetails.checkedBy || '—')}</div>
+      <div><strong>Submission ID:</strong> ${escapeHtml(payload.submissionId)}</div>
+      <div><strong>Submitted At:</strong> ${escapeHtml(payload.submittedAt)}</div>
+    </div>
+  </div>
+  <h3 style="font-size: 14px; text-transform: uppercase; color: #475569; margin-bottom: 12px;">Recorded Entries (${payload.records.length})</h3>
+  ${rows}
+  <div style="font-size: 10px; color: #94a3b8; text-align: center; margin-top: 25px; border-top: 1px solid #e2e8f0; padding-top: 8px;">
+    Generated automatically via Cyclone Kaani Damage Assessment Portal · ${escapeHtml(payload.submittedAt)}
+  </div>
+</body>
+</html>`;
+}
+
+function escapeHtml(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+async function submitForm() {
+  if (!container.querySelector('.record')) {
+    alert('Please add at least one entry record.');
+    return;
+  }
+  const preparedBy = document.getElementById('preparedBy').value.trim();
+  if (!preparedBy) {
+    alert('Please enter your name and position under "Prepared by".');
+    document.getElementById('preparedBy').focus();
+    return;
+  }
+  if (POWER_AUTOMATE_URL.includes('PASTE_YOUR_')) {
+    alert('Please paste your actual Power Automate HTTP POST URL into the HTML file before submitting.');
+    return;
+  }
+
+  const submitBtn = document.getElementById('submitBtn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting & Generating PDF…';
+  statusBox.className = 'status info';
+  statusBox.textContent = 'Processing form data, encoding photos, and sending to Power Automate…';
+
+  try {
+    const records = [];
+    const cards = [...container.querySelectorAll('.record')];
+
+    for (const [idx, card] of cards.entries()) {
+      const get = k => card.querySelector(`[data-field="${k}"]`);
+      const practice = get('practiceCraftEnterprise').value.trim();
+      const groupOwner = get('groupMasterOwnerIsland').value.trim();
+      const consent = get('consentToRecord').value;
+      const fewBearers = get('fewOrSoleBearers').value;
+
+      if (!practice || !groupOwner) {
+        throw new Error(`Please complete practice name and group/island for Entry #${idx + 1}.`);
+      }
+      if (!consent) {
+        throw new Error(`Please indicate "Consent to record" for Entry #${idx + 1}.`);
+      }
+      if (!fewBearers) {
+        throw new Error(`Please indicate whether few or sole bearers are affected for Entry #${idx + 1}.`);
+      }
+
+      const photoFiles = [...get('photos').files];
+      const photos = [];
+      for (let p = 0; p < photoFiles.length; p++) {
+        const file = photoFiles[p];
+        const ext = (file.name.match(/\.[^.]+$/) || ['.jpg'])[0].toLowerCase();
+        const filename = `${String(idx + 1).padStart(2, '0')}_${sanitize(groupOwner)}_${String(p + 1).padStart(3, '0')}${ext}`;
+        photos.push({
+          sequence: p + 1,
+          originalName: file.name,
+          fileName: filename,
+          contentType: file.type || 'image/jpeg',
+          contentBase64: await readFileAsBase64(file)
+        });
+      }
+
+      records.push({
+        entryNumber: idx + 1,
+        practiceCraftEnterprise: practice,
+        groupMasterOwnerIsland: groupOwner,
+        telephone: get('telephone').value.trim(),
+        peopleAffected: get('peopleAffected').value.trim(),
+        workersByStatus: get('workersByStatus').value.trim(),
+        toolsEquipmentDamaged: get('toolsEquipmentDamaged').value.trim(),
+        eventsOrdersInterrupted: get('eventsOrdersInterrupted').value.trim(),
+        fewOrSoleBearers: fewBearers,
+        consentToRecord: consent,
+        photographsCount: photos.length,
+        photoFileNames: photos.map(x => x.fileName).join('; '),
+        photos
+      });
+    }
+
+    const payload = {
+      formName: 'Cyclone Kaani - Form 4 Living Heritage and Creative Sector',
+      submissionId: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('sub_' + Date.now()),
+      submittedAt: new Date().toISOString(),
+      listDetails: {
+        preparedBy,
+        telephone: document.getElementById('telephone').value.trim(),
+        preparedAt: document.getElementById('preparedAt').value,
+        checkedBy: document.getElementById('checkedBy').value.trim()
+      },
+      records
+    };
+
+    // Generate HTML representation ready for conversion to PDF in OneDrive
+    payload.htmlReport = generateHtmlReport(payload);
+
+    const response = await fetch(POWER_AUTOMATE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error(`Power Automate returned HTTP status ${response.status}. Check your flow run history.`);
+    }
+
+    statusBox.className = 'status success';
+    statusBox.textContent = '✓ Submission sent successfully! Your form PDF and records have been sent to Power Automate and saved into your OneDrive folder.';
+    submitBtn.textContent = '✓ Submitted';
+  } catch (err) {
+    statusBox.className = 'status error';
+    statusBox.textContent = 'Submission failed: ' + err.message;
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit and Auto-Save PDF to OneDrive';
+  }
+}
+
+document.getElementById('addRecordBtn').addEventListener('click', addRecord);
+document.getElementById('submitBtn').addEventListener('click', submitForm);
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+// Initialise with one entry card
+addRecord();
+</script>
+</body>
+</html>
